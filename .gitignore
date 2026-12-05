@@ -1,0 +1,8 @@
+node_modules/
+dist/
+
+# Banco local gerado na primeira execucao
+*.db
+
+# Logs
+*.log
