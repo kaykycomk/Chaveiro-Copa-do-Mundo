@@ -6,3 +6,6 @@ dist/
 
 # Logs
 *.log
+
+# Copias automaticas do banco
+backend/backups/

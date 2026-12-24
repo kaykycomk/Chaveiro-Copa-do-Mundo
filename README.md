@@ -37,7 +37,12 @@ Aplicação desenvolvida para registrar participações na promoção Powerade C
 powerade/
 ├── iniciar.bat         ← clique aqui para iniciar
 ├── backend/
-│   ├── server.js       ← API Express
+│   ├── server.js       ← inicia o servidor e os backups
+│   ├── app.js          ← rotas da API
+│   ├── banco.js        ← SQLite, repetidos e backup
+│   ├── validacao.js    ← regras de CPF, ECF e cupom
+│   ├── relatorio.js    ← PDF
+│   ├── test/           ← testes automáticos
 │   ├── package.json
 │   └── promocao.db     ← banco criado automaticamente
 └── frontend/
@@ -64,6 +69,27 @@ powerade/
 ## 🗄️ Banco de dados
 
 O arquivo `backend/promocao.db` é criado automaticamente na primeira execução e persiste entre sessões.
+
+O sistema foi feito para **um único computador**: cada instalação tem seu próprio banco, e registros de outra máquina não são conferidos.
+
+### Backup
+
+Enquanto o sistema está aberto, ele guarda uma cópia por dia em `backend/backups/`, atualizada a cada hora. Ficam as 30 cópias mais recentes. Como elas estão no mesmo computador, copie a pasta para outro lugar de vez em quando.
+
+Para restaurar, feche o sistema e copie o backup escolhido sobre o `promocao.db`.
+
+## 🔒 Segurança
+
+- O servidor só responde a páginas abertas no próprio computador
+- CPF, ECF e cupom são conferidos na tela e no servidor
+- O banco e os backups contêm CPFs e não devem ir para o Git
+
+## 🧪 Testes
+
+```bash
+cd backend
+npm test
+```
 
 ## 📄 Licença
 

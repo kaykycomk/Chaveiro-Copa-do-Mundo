@@ -3,7 +3,7 @@ import Cupom from "./Cupom"
 import Registros from "./Registros"
 import { completarZeros, somenteDigitos } from "./formatos"
 
-const API = "http://localhost:3001"
+const API = "http://127.0.0.1:3001"
 const ATUALIZAR_A_CADA = 15000
 
 async function buscarRegistros() {
@@ -26,7 +26,7 @@ export default function App() {
     return buscarRegistros().then(receber).catch(() => setSituacao("erro"))
   }
 
-  // Mantém a lista em dia com registros feitos em outra aba ou computador
+  // Mantém a lista em dia com registros feitos em outra aba
   useEffect(() => {
     let ativo = true
     const atualizar = () => {
@@ -72,7 +72,7 @@ export default function App() {
         body: JSON.stringify(novo),
       })
       const retorno = await resposta.json()
-      if (!resposta.ok) return recusar(retorno.erro, "cpf")
+      if (!resposta.ok) return recusar(retorno.erro, retorno.campo)
 
       const depois = await buscarRegistros()
       receber(depois)

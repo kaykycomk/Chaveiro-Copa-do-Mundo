@@ -4,7 +4,6 @@ title Powerade Chaveiro
 
 echo.
 echo  Powerade Chaveiro - Iniciando...
-echo  ─────────────────────────────────────
 echo.
 
 where node >nul 2>&1
@@ -18,26 +17,46 @@ if %errorlevel% neq 0 (
     exit /b 1
 )
 
-echo  Instalando dependencias do servidor...
 cd /d "%~dp0backend"
 if not exist "node_modules" (
+    echo  Instalando dependencias do servidor...
     call npm install --silent
+    if errorlevel 1 (
+        echo  A instalacao do servidor falhou. Confira a internet e tente de novo.
+        pause
+        exit /b 1
+    )
 )
 
-echo  Instalando dependencias do app...
 cd /d "%~dp0frontend"
 if not exist "node_modules" (
+    echo  Instalando dependencias do app...
     call npm install --silent
+    if errorlevel 1 (
+        echo  A instalacao do app falhou. Confira a internet e tente de novo.
+        pause
+        exit /b 1
+    )
 )
 
-echo  Iniciando servidor...
 cd /d "%~dp0backend"
-start "Servidor" /min cmd /c "node server.js"
+node porta-em-uso.js 3001
+if errorlevel 1 (
+    echo  Iniciando servidor...
+    start "Servidor" /min cmd /c "node server.js || pause"
+    timeout /t 2 /nobreak >nul
+) else (
+    echo  O servidor ja esta aberto.
+)
 
-timeout /t 2 /nobreak >nul
-
-echo  Abrindo navegador...
-cd /d "%~dp0frontend"
-start "App" cmd /c "npx vite --open"
+node porta-em-uso.js 5173
+if errorlevel 1 (
+    echo  Abrindo navegador...
+    cd /d "%~dp0frontend"
+    start "App" cmd /c "npx vite --port 5173 --strictPort --open || pause"
+) else (
+    echo  O app ja esta aberto.
+    start http://localhost:5173
+)
 
 exit
