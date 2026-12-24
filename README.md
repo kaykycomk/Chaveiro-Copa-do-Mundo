@@ -42,7 +42,10 @@ powerade/
 │   └── promocao.db     ← banco criado automaticamente
 └── frontend/
     └── src/
-        └── App.jsx     ← interface React
+        ├── App.jsx        ← busca, conferência e envio dos registros
+        ├── Cupom.jsx      ← formulário
+        ├── Registros.jsx  ← lista, busca e PDF
+        └── formatos.js    ← validação e formatação
 ```
 
 ## ✅ Funcionalidades
@@ -52,7 +55,9 @@ powerade/
 - Bloqueio de CPF já registrado
 - Bloqueio de ECF + Cupom duplicado
 - Listagem dos registros em tempo real, com busca por CPF, cupom ou ECF
-- Máscara de CPF e destaque do registro repetido na lista
+- CPF parcialmente oculto na lista, com opção de mostrar
+- Destaque do registro repetido e carimbo de registrado ou recusado
+- Lista atualizada sozinha a cada 15 segundos
 - Aviso quando o servidor está desligado
 - Exportação de relatório em PDF formatado
 

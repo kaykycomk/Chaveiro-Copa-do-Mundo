@@ -32,3 +32,14 @@ export function validarCPF(cpf) {
   if (resto >= 10) resto = 0
   return resto === parseInt(digits[10])
 }
+
+export function ocultarCPF(valor) {
+  const d = somenteDigitos(valor)
+  return d.length === 11 ? `***.${d.slice(3, 6)}.${d.slice(6, 9)}-**` : "***"
+}
+
+// "1" e "001" são o mesmo número: completa com zeros antes de salvar e comparar
+export function completarZeros(valor, tamanho) {
+  const d = somenteDigitos(valor).replace(/^0+(?=\d)/, "")
+  return d && d.padStart(tamanho, "0")
+}
