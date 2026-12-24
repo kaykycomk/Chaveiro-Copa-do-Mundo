@@ -51,7 +51,9 @@ powerade/
 - Validação real de CPF pelos dígitos verificadores
 - Bloqueio de CPF já registrado
 - Bloqueio de ECF + Cupom duplicado
-- Listagem dos registros em tempo real
+- Listagem dos registros em tempo real, com busca por CPF, cupom ou ECF
+- Máscara de CPF e destaque do registro repetido na lista
+- Aviso quando o servidor está desligado
 - Exportação de relatório em PDF formatado
 
 ## 🗄️ Banco de dados
